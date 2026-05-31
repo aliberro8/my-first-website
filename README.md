@@ -1,122 +1,331 @@
-# Fuel Your Fitness — Premium Gym Supplements & Gear
-**CSCI390: Web Programming — Project Phase 2 Submission**
+# Fuel Your Fitness
+
+A fully client-side e-commerce web application for gym supplements and fitness gear, built with React 19, TypeScript, Tailwind CSS v4, and Vite. Submitted as the CSCI390 Phase 2 project.
 
 ---
 
-## 🚀 How to Open and Run in VS Code
+## Table of Contents
 
-If you opened this project in VS Code and saw a blank page or didn't know how to run it, follow these exact steps in your VS Code terminal:
-
-1. **Open Terminal in VS Code:**
-   Press `Ctrl + \`` (Control + Backtick) or go to the top menu: `Terminal > New Terminal`.
-
-2. **Install Dependencies:**
-   Run the following command to make sure all Node modules are downloaded:
-   ```bash
-   npm install
-   ```
-
-3. **Start the Development Server:**
-   In your lecture notes, Create React App (CRA) uses `npm start`. Because this project uses **Vite** (the modern standard for lightning-fast React development), use this command:
-   ```bash
-   npm run dev
-   ```
-
-4. **View in Your Browser:**
-   Once you run `npm run dev`, VS Code terminal will show a local URL (e.g., `http://localhost:5173/`). Click or `Ctrl+Click` that link to open your fully working web application!
+- [Project Description](#project-description)
+- [Live Demo](#live-demo)
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Setup Instructions](#setup-instructions)
+- [Deployment](#deployment)
+- [Team](#team)
 
 ---
 
-## 📋 Project Overview & Real-World Problem Solved
-**Fuel Your Fitness** is a fully functional front-end Single Page Application (SPA) built for gym enthusiasts, bodybuilders, and athletes. It solves the real-world problem of navigating complex supplement catalogs by providing clean ingredient breakdowns, transparent pricing, responsive category filtering, and an instant interactive shopping cart.
+## Project Description
+
+**Fuel Your Fitness (FYF)** is a fully client-side single-page application (SPA) for an online fitness store. The project was developed as part of **CSCI390 — Web Development, Phase 2**, and demonstrates real-world frontend engineering practices including:
+
+- **Component-driven architecture** — the UI is built from small, reusable React components
+- **Context API state management** — global cart, auth, and toast state shared across the app without prop drilling
+- **TypeScript** — strict types on all components, data models, and service functions
+- **Responsive design** — fully mobile-friendly layout using Tailwind CSS utility classes
+- **localStorage persistence** — cart and login session survive page refreshes
+- **Single-file deployment** — the entire app compiles into one `index.html` via `vite-plugin-singlefile`, requiring no server
+
+The store sells 16 products across four categories: **Protein**, **Performance**, **Recovery**, and **Gear**. Users can browse products, add them to a cart, apply a first-time buyer discount code, and complete a checkout flow with four payment method options. Order confirmations can be sent by email via EmailJS.
 
 ---
 
-## 🎯 Alignment with CSCI390 Phase 2 & Lecture Requirements
+## Live Demo
 
-This application has been meticulously engineered to demonstrate all core concepts taught in **CSCI390**:
-
-### 1. Frontend & React.js Fundamentals (Slides 2-10)
-- **Component-Based Architecture:** The UI is modularized into reusable building blocks (`Navbar.tsx`, `ProductCard.tsx`, `Footer.tsx`, `Toast.tsx`).
-- **JSX:** We utilize JavaScript XML to compose dynamic, declarative UI components.
-- **Virtual DOM & Performance:** State updates (filtering products, updating cart quantities) trigger optimized Virtual DOM reconciliation without full page refreshes.
-
-### 2. Modern ES6+ JavaScript Standard (Slides 12-19)
-- **Arrow Functions:** All event handlers and utility functions use modern concise arrow syntax `() => {}`.
-- **Variables (`let`, `const`):** Strictly enforces immutable `const` declarations and block-scoped `let` variables.
-- **`.map()` Method with Keys:** Every product list, category grid, and cart list is rendered dynamically using array `.map()` with unique `key={product.id}` identifiers to optimize re-rendering.
-- **Ternary Operators:** Conditional rendering (e.g., toggling Login vs. Register mode, checking if the cart is empty) is elegantly handled with `condition ? true : false`.
-- **ES6 Modules:** Every component is cleanly organized into folders (`/components`, `/pages`, `/context`, `/data`) using standard `import` and `export default`.
-
-### 3. React Props & Destructuring (Slides 10-12)
-- Parent components pass data to child components via read-only props (e.g., `<ProductCard product={p} />`).
-- Direct parameter destructuring is used across components for clean code: `function ProductCard({ product }) { ... }`.
-
-### 4. Client-Side Routing with React Router (Slides 2-8)
-- Employs `react-router-dom` (`HashRouter`, `Routes`, `Route`, `Link`, `NavLink`) for instant, client-side SPA transitions.
-- **6 Integrated Pages** (Exceeds the 4-page minimum requirement):
-  1. `/` (`Home.tsx`): Dramatic hero section, animated benefits ticker, category shortcuts, featured bestsellers.
-  2. `/products` (`Products.tsx`): Interactive catalog with live search, category pills, and sorting (price low/high, top rated).
-  3. `/about` (`About.tsx`): Company mission, interactive historical timeline, and team member showcase.
-  4. `/contact` (`Contact.tsx`): Fully validated customer support form and contact details.
-  5. `/cart` (`Cart.tsx`): Live shopping cart with item quantity increment/decrement, remove actions, subtotal/shipping calculations, and free-shipping progress indicator.
-  6. `/login` (`Login.tsx`): Authentication portal with dynamic tabs for Sign In and Account Registration.
-
-### 5. Event Handling & State (Slides 2-10)
-- **Event Listeners:** Implements `onClick`, `onChange`, and `onSubmit` across interactive elements.
-- **Event Object (`event.preventDefault()`):** Form submissions (Contact and Login) intercept default browser submission behavior to perform client-side state validation.
-- **Global Context State Management:** Custom React Contexts (`CartContext` and `AuthContext`) manage user session data and shopping cart items, automatically syncing with browser `localStorage`.
+[fuelyourfitness.netlify.app](https://fuelyourfitness.netlify.app/)
 
 ---
 
-## 📸 UI/UX Highlights & Responsive Design
-- **Gym Aesthetic:** Styled with premium dark-mode obsidian `#0a0a0a` and high-contrast neon-yellow `#facc15` highlights.
-- **Mobile Responsive:** Fully responsive layouts using Tailwind CSS flexbox and CSS Grid. Features a smooth mobile hamburger navigation drawer and responsive item grids that adapt perfectly from smartphones to widescreen monitors.
-- **Toast Feedback:** Instant non-blocking toast notifications appear when products are added to the cart or forms are successfully submitted.
+## Screenshots
+
+### Home Page — Hero Section
+![Hero Section](public/images/hero.jpg)
+
+Full-screen hero with headline, CTA buttons, and a live stats bar.
+
+### Auto-Sliding Product Carousel
+
+The homepage features an auto-advancing carousel that cycles through the first 6 products every 4 seconds. Users can add products to the cart directly from the slide.
+
+### Product Grid
+![Product Grid](public/images/protein.jpg)
+
+Category sections on the home page showing product cards with ratings, prices, and add-to-cart buttons.
+
+### Products Page — Filter & Search
+
+The `/products` page allows users to:
+- Filter by category (All / Protein / Performance / Recovery / Gear)
+- Search by product name or tagline
+- Sort by featured / price low to high / price high to low / top rated
+
+### Cart Page
+
+The cart shows all added items with quantity controls, a first-time buyer promo code (`WELCOME10` for 10% off), real-time subtotal, tax (8%), and a free shipping threshold ($50+).
+
+### Checkout Page
+
+A two-column checkout layout with:
+- Shipping address form
+- Four payment methods: Visa/Mastercard, PayPal, Whish, Cash on Delivery
+- Order summary with discount breakdown
+- EmailJS order confirmation email (when configured)
+
+### Login / Register
+
+A tab-based auth card with form validation, allowing users to switch between Login and Register in the same view.
+
+### About Page
+
+Team section with photo/avatar cards and a vertical timeline of the company journey from 2020 to 2026.
 
 ---
 
-## 🛠️ Project Structure
-```text
+## Features
+
+| Feature | Details |
+|---|---|
+| Shopping cart | Add, remove, change quantities, persistent via localStorage |
+| Promo code | `WELCOME10` gives first-time buyers 10% off |
+| Checkout | 4 payment methods, shipping and tax calculation |
+| Email confirmations | Order and newsletter emails via EmailJS |
+| Auth | Login / Register with localStorage session |
+| Search & filter | Category filter, text search, multi-sort on products page |
+| Image fallbacks | SmartImage component tries multiple sources before showing a placeholder |
+| Toast notifications | Auto-dismissing in-app notifications for cart actions |
+| Responsive | Mobile-first layout, hamburger menu on small screens |
+| Hero carousel | Auto-sliding featured product showcase with progress bar |
+| Dark theme | Black/yellow brand palette |
+| Single-file build | Entire app ships as one `index.html` — no server required |
+
+---
+
+## Tech Stack
+
+| Technology | Version | Purpose |
+|---|---|---|
+| [React](https://react.dev) | 19.2.6 | UI library — components, hooks, context |
+| [TypeScript](https://www.typescriptlang.org) | 5.9.3 | Static typing across all files |
+| [Vite](https://vitejs.dev) | 7.3.2 | Dev server and production bundler |
+| [Tailwind CSS](https://tailwindcss.com) | 4.1.17 | Utility-first styling |
+| [React Router](https://reactrouter.com) | 7.15.1 | Client-side SPA routing (HashRouter) |
+| [EmailJS](https://www.emailjs.com) | 4.4.1 | Email delivery without a backend |
+| [clsx](https://github.com/lukeed/clsx) | 2.1.1 | Conditional className composition |
+| [tailwind-merge](https://github.com/dcastil/tailwind-merge) | 3.4.0 | Safe Tailwind class merging |
+| [vite-plugin-singlefile](https://github.com/richardtallent/vite-plugin-singlefile) | 2.3.0 | Bundle entire app into one HTML file |
+
+---
+
+## Project Structure
+
+```
+react-web-development-project/
 ├── public/
-│   └── images/
-│       └── hero.jpg          # Cinematic gym hero background
+│   └── images/               # Product photos and hero image
 ├── src/
 │   ├── components/
-│   │   ├── Footer.tsx        # Responsive page footer
-│   │   ├── Navbar.tsx        # Sticky header with mobile drawer & cart badge
-│   │   ├── ProductCard.tsx   # Reusable product display card
-│   │   └── Toast.tsx         # Notification feedback overlay
+│   │   ├── Footer.tsx         # Footer with newsletter signup
+│   │   ├── HeroCarousel.tsx   # Auto-sliding product showcase
+│   │   ├── Navbar.tsx         # Sticky navigation with cart badge
+│   │   ├── ProductCard.tsx    # Reusable product card component
+│   │   ├── SmartImage.tsx     # Image with automatic fallback chain
+│   │   └── Toast.tsx          # App-wide toast notification system
 │   ├── context/
-│   │   ├── AuthContext.tsx   # Global user login state & persistence
-│   │   └── CartContext.tsx   # Global shopping cart logic & persistence
+│   │   ├── AuthContext.tsx    # Login/logout state (localStorage)
+│   │   └── CartContext.tsx    # Cart items, discount, order tracking
 │   ├── data/
-│   │   └── products.ts       # Structured product database & categories
+│   │   └── products.ts        # Product catalogue (TypeScript typed)
 │   ├── pages/
-│   │   ├── About.tsx         # Mission, timeline & team page
-│   │   ├── Cart.tsx          # Interactive shopping bag & checkout summary
-│   │   ├── Contact.tsx       # Validated support inquiry form
-│   │   ├── Home.tsx          # Landing page & featured collections
-│   │   ├── Login.tsx         # Auth portal (Login / Register)
-│   │   └── Products.tsx      # Full catalog with search & filter controls
-│   ├── App.tsx               # Main entry point & routing configuration
-│   ├── index.css             # Tailwind CSS & custom utility layer
-│   └── main.tsx              # React DOM mounting
-└── package.json              # Project dependencies & build scripts
+│   │   ├── About.tsx          # Team and company story
+│   │   ├── Cart.tsx           # Shopping cart with order summary
+│   │   ├── Checkout.tsx       # Multi-step checkout + EmailJS
+│   │   ├── Contact.tsx        # Validated contact form
+│   │   ├── Home.tsx           # Landing page with carousel + categories
+│   │   ├── Login.tsx          # Login / register with validation
+│   │   └── Products.tsx       # Full catalogue with filter/search/sort
+│   ├── services/
+│   │   └── emailService.ts    # EmailJS order + newsletter functions
+│   ├── utils/
+│   │   └── cn.ts              # clsx + tailwind-merge helper
+│   ├── App.tsx                # Root component — providers + routing
+│   ├── index.css              # Tailwind imports + global styles
+│   └── main.tsx               # React DOM entry point
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
 ```
 
 ---
 
-## 📄 Setup Instructions for Evaluation
-To verify the application locally or build for production:
+## Setup Instructions
+
+### Prerequisites
+
+Make sure you have the following installed before proceeding:
+
+- **Node.js** v18 or higher — [Download here](https://nodejs.org)
+- **npm** v9 or higher (comes with Node.js)
+- **Git** — [Download here](https://git-scm.com)
+
+You can verify your versions by running:
 
 ```bash
-# 1. Install all dependencies
+node --version
+npm --version
+git --version
+```
+
+---
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/react-web-development-project.git
+cd react-web-development-project
+```
+
+---
+
+### 2. Install dependencies
+
+```bash
 npm install
+```
 
-# 2. Run local development server
+---
+
+### 3. Start the development server
+
+```bash
 npm run dev
+```
 
-# 3. Create production-ready distribution bundle
+Open your browser and go to `http://localhost:5173`. The app will reload automatically when you save changes.
+
+---
+
+### 4. Configure EmailJS (optional)
+
+By default, checkout falls back to opening your mail client. To enable automatic emails:
+
+1. Sign up at [emailjs.com](https://www.emailjs.com) (free tier — 200 emails/month)
+2. Create an Email Service and connect your Gmail or Outlook account
+3. Create two Email Templates:
+   - **Order Confirmation** — variables: `{{order_number}}`, `{{customer_name}}`, `{{items_list}}`, `{{total}}`
+   - **Newsletter Welcome** — variable: `{{to_email}}`
+4. Open `src/services/emailService.ts` and fill in your credentials:
+
+```ts
+export const EMAILJS_CONFIG = {
+  PUBLIC_KEY:           "your_public_key",
+  SERVICE_ID:           "your_service_id",
+  TEMPLATE_ORDER:       "your_order_template_id",
+  TEMPLATE_NEWSLETTER:  "your_newsletter_template_id",
+};
+```
+
+---
+
+### 5. Build for production
+
+```bash
 npm run build
 ```
+
+This outputs a single `index.html` file inside `dist/` — the entire app, self-contained with no external dependencies.
+
+---
+
+### 6. Preview the production build
+
+```bash
+npm run preview
+```
+
+Opens the production build at `http://localhost:4173`.
+
+---
+
+## Deployment
+
+### Netlify (recommended)
+
+The project is currently live at [fuelyourfitness.netlify.app](https://fuelyourfitness.netlify.app/).
+
+To deploy your own copy:
+
+1. Run `npm run build` to generate the `dist/` folder
+2. Go to [app.netlify.com](https://app.netlify.com)
+3. Drag and drop the `dist/` folder onto the Netlify dashboard
+4. Your site will be live instantly
+
+---
+
+### GitHub Pages
+
+**Step 1** — Push your code to GitHub:
+
+```bash
+git add .
+git commit -m "Initial commit"
+git push origin main
+```
+
+**Step 2** — Build the project:
+
+```bash
+npm run build
+```
+
+**Step 3** — Install the `gh-pages` package and add a deploy script:
+
+```bash
+npm install --save-dev gh-pages
+```
+
+Add this to the `scripts` section of `package.json`:
+
+```json
+"deploy": "gh-pages -d dist"
+```
+
+Then run:
+
+```bash
+npm run deploy
+```
+
+**Step 4** — In your GitHub repository go to **Settings → Pages** and set the source to the `gh-pages` branch.
+
+---
+
+### Vercel
+
+1. Go to [vercel.com](https://vercel.com) and sign in with GitHub
+2. Click **Add New Project** and import your repository
+3. Vercel auto-detects Vite — no configuration needed
+4. Click **Deploy**
+
+---
+
+## Team
+
+| Name | Role |
+|---|---|
+| ALI.B | Lead Developer |
+| ADAM.B | Lead Developer |
+| ALI.K | UI Designer |
+
+---
+
+## License
+
+This project was created for educational purposes as part of CSCI390 at university. All product images are used for demonstration only.
+
+---
+
+Built for CSCI390 — Web Development · Phase 2 · May 2026
